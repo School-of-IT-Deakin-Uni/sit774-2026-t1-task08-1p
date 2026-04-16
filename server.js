@@ -26,31 +26,19 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date() });
 });
 
-app.get('/api/sports', (req, res) => {
-  res.json(sports);
-});
+// << Route handlers for /api/sports >>
 
-app.post('/api/sports', (req, res) => {
-  const { sport } = req.body;
-  if (sport) {
-    if( sport === 'Cricket' ) {
-      return res.status(400).json({ error: 'Cricket is not allowed!' });
-    }
-    if( sports.find(s => s.toLowerCase() === sport.toLowerCase()) ) {
-      return res.status(400).json({ error: `Sport ${sport} already exists!` });
-    }
+// Handler for a GET request to return the list of sports - return the sports array as JSON
+// ...
 
-    sports.push(sport);
-    res.status(201).json({ message: 'Sport added', sports });
-  } else {
-    res.status(400).json({ error: 'Sport name is required' });
-  }
-});
+// Handler for a POST request to add a new sport - add the sport to the sports array
+// ... also check if the sport is already in the array (case-insensitive) and return an error if it is
+// ...
 
-app.delete('/api/sports', (req, res) => {
-  sports.length = 0;
-  res.json({ message: 'All sports removed', sports });
-});
+// Handler for a DELETE request to delete all sports - empty the sports array
+// ...
+
+// << End of route handlers for /api/sports >>
 
 // 404 handler
 app.use((req, res) => {
